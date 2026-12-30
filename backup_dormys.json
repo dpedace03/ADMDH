@@ -534,24 +534,26 @@
       "presupuesto": ""
     },
     "57": {
-      "estado": "Reparación urgente",
+      "estado": "Reparado",
       "presupuesto": "06/10: Hoy lo termina.",
       "orden": "7",
-      "fecha": "2026-09-28"
+      "fecha": "2026-10-05"
     },
     "58": {
-      "estado": "Reparación media",
-      "presupuesto": ""
+      "estado": "Reparado",
+      "presupuesto": "Comienza la reparacion",
+      "orden": "",
+      "fecha": "2026-10-26"
     },
     "59": {
       "estado": "Reparación leve",
       "presupuesto": ""
     },
     "60": {
-      "estado": "Reparación urgente",
+      "estado": "Reparado",
       "presupuesto": "",
       "orden": "8",
-      "fecha": "2026-09-28"
+      "fecha": "2026-12-01"
     },
     "61": {
       "estado": "Sin registrar",
@@ -684,10 +686,10 @@
       "fecha": "2026-09-28"
     },
     "91": {
-      "estado": "Reparación urgente",
+      "estado": "Reparado",
       "presupuesto": "",
-      "orden": "",
-      "fecha": "2026-09-28"
+      "orden": "91",
+      "fecha": "2026-12-02"
     },
     "92": {
       "estado": "Reparado",
@@ -767,7 +769,7 @@
       "id": 1790641011223,
       "dormy": "57",
       "fecha": "2026-09-28",
-      "estado": "En espera",
+      "estado": "Reparado",
       "monto": 3590000,
       "descripcion": "Arreglo urgente",
       "observacion": "30 listones de 4 m Dos y medio rollos de membrana por espuma 1 rollo de ruberoy 70 m yesero Una cenefa de 4 metros 1 x 8 Machimbre media por cinco Clavo de distintas medidas Cal arena y cemento Total de materiales 1.520.000 $ Y de mano de obra Por bajar las Tejas cambiar cobertura y listones en mal estado por todo nuevo , cambiar tirantes y machimbre en mal estado poner cenefa de una por ocho y volver a colocar de vuelta las Tejas 1.970.000 $ Total del trabajo 3.590.000 $",
@@ -852,6 +854,16 @@
       "descripcion": "Zingueria tira de DH del 19 al 27",
       "observacion": "La zinguería sería \n5 tramos zinguería tipo americana \n11 soportes \nDos cierres \nDos boquetas 3 * 4 \nOcho caños tres por cuatro \nDos conectores 3 por 4 \nOcho granpas tres por cuatro \nUn sellador para zinguerías \nTornillos varios de distintas maneras \nTotal de materiales \n432.000\nMano de obra puedo recortar y colocar la singuería \n432.000\nTotal del trabajo \n864.000 \nPor 2 dormis",
       "archivos": []
+    },
+    {
+      "id": 1793017874825,
+      "dormy": "58",
+      "fecha": "2026-10-26",
+      "estado": "En reparacion",
+      "monto": 3590000,
+      "descripcion": "Arreglo urgente",
+      "observacion": "",
+      "archivos": []
     }
   ],
   "pagos": [
@@ -874,12 +886,7 @@
       "responsable": "FERREYRA ELIAS EZEQUIEL",
       "monto": 220000,
       "concepto": "Limpieza techos dormys. Mano de obra y materiales",
-      "facturas": [
-        {
-          "id": "file_1791318527819_5pxkx",
-          "name": "FC. 64.pdf"
-        }
-      ]
+      "facturas": []
     }
   ],
   "electrogenoData": [
@@ -907,6 +914,13 @@
       "descripcion": "Carga de combustible",
       "observacion": "Facundo cargo hoy el grupo electrogeno, le puso combustible desde el barril que esta en la sala conectado a el.",
       "importe": 0
+    },
+    {
+      "id": 1794617445058,
+      "fecha": "2026-11-13",
+      "descripcion": "Hs consumidas 1803",
+      "observacion": "Hoy Se controlo el grupo electrogeno y lleva 1803 hs de uso, el proximo Servixe a las 2000 ( 1758 hs + 250 hs ) .",
+      "importe": 0
     }
   ],
   "matafuegosData": [
@@ -917,7 +931,14 @@
       "vencimiento": "2027-09-01"
     }
   ],
-  "herramientasData": [],
+  "herramientasData": [
+    {
+      "id": 1795632496317,
+      "nombre": "Hidrolavadora",
+      "descripcion": "NIWA \"Hidrolavadora a combustión LNW-70 Motor: MNW-70\nPotencia: 7,0HP/5,2Kw\nCilindrada: 208cm³\nCapacidad de tanque: 3,5L\nCapacidad de aceite: 0,6L\nCaudal: 60L/h\nPresión: 207bar\nPeso: 36Kg",
+      "estado": "Activa"
+    }
+  ],
   "menuConfig": {
     "empleados": {
       "numero": 1,
@@ -1034,6 +1055,13 @@
       "categoria": "Grupo electrogeno",
       "responsable": "",
       "descripcion": "1) La llave del Grupo electrogeno esta en el Silo.\n2) Ingresar y consultar el visor del grupo: Cantidad de horas que pasaron desde el ultimo servicio. Deben pasar 250 para pedir a Fenk el nuevo service.\n3) Pedir Service a FENK al 11-4971-5896.\n4) Si hace falta pedir combustible al pañol."
+    },
+    {
+      "id": 1795777573763,
+      "nombre": "Firma de contrato de servicios",
+      "categoria": "Mantenimiento",
+      "responsable": "",
+      "descripcion": "Presentar el contrato firmado por el proveedor con dos copias a Romina Pereira o Diego Curia.\nEllos lo firman y nos dan una copia."
     }
   ],
   "tareasData": [
@@ -1234,6 +1262,153 @@
       "tarea": "Pintura de techito DH 74 y DH 75",
       "responsable": "Mauricio Sanchez",
       "observacion": "Se dieron dos manos, tarea finalizada."
+    },
+    {
+      "id": 1791895818223,
+      "fecha": "2026-10-13",
+      "tarea": "Limpiar nido de cables",
+      "responsable": "Facundo",
+      "observacion": "Silvia del DH 41 pidio sacar un nido de pajaros de los cables"
+    },
+    {
+      "id": 1791918529412,
+      "fecha": "2026-10-13",
+      "tarea": "Limpieza - corte de pasto",
+      "responsable": "Facundo",
+      "observacion": "Buenas tardes Dani , hoy limpie las parrillas, corte pasto en la parrilla norte, en el bosquesito Norte del dormy 8 al 29 y empecé a cortar el patio interno norte, ya saque el nido de chimango del aire acondicionado"
+    },
+    {
+      "id": 1792064481223,
+      "fecha": "2026-10-14",
+      "tarea": "Corte de pasto",
+      "responsable": "Facundo",
+      "observacion": "Buenas tardes Dani , hoy corte pasto delante del silo, de paquete , en la placita, delante de la pileta y del dormy 60 al 85"
+    },
+    {
+      "id": 1792165147949,
+      "fecha": "2026-10-15",
+      "tarea": "Corte de pasto",
+      "responsable": "Facundo",
+      "observacion": "Buenas tardes Dani , hoy corte pasto en la parrilla sur, el bosquesito sur, del dormy 86 al 99 y del dormy 34 al 60 del lado de la pileta"
+    },
+    {
+      "id": 1792172770250,
+      "fecha": "2026-10-16",
+      "tarea": "Limpieza y Corte de pasto",
+      "responsable": "Facundo",
+      "observacion": "Buenas tardes Dani , hoy limpie las canaletas , las parrillas , el lavadero , corte pasto del dormy 34 al 51 y pase la sopladora"
+    },
+    {
+      "id": 1792249093875,
+      "fecha": "2026-10-15",
+      "tarea": "Tractor",
+      "responsable": "Facundo",
+      "observacion": "Estuve practicando en la máquina del club , no es tan difícil"
+    },
+    {
+      "id": 1792253097400,
+      "fecha": "2026-10-19",
+      "tarea": "Mantenimiento",
+      "responsable": "Mauricio Sanchez",
+      "observacion": "Reemplazo de Facundo durante sus vacaciones. Realizara corte de pasto, limpieza, arreglo de pisos, limpieza con hidro."
+    },
+    {
+      "id": 1792782579982,
+      "fecha": "2026-10-23",
+      "tarea": "Reparacion pileta",
+      "responsable": "Mauricio Sanchez",
+      "observacion": "Finalizo la reparcion de la pileta, se arreglo el piso, se pinto. Tambien se pintaron las rejas del perimetro y el sector del guardavidas"
+    },
+    {
+      "id": 1792782733649,
+      "fecha": "2026-10-22",
+      "tarea": "Hidrolavadora",
+      "responsable": "Mauricio Sanchez",
+      "observacion": "Se paso la hidrolavadora en las medialunas del sector Sur"
+    },
+    {
+      "id": 1792784091156,
+      "fecha": "2026-10-22",
+      "tarea": "Corte de pasto",
+      "responsable": "Club",
+      "observacion": ""
+    },
+    {
+      "id": 1792784127977,
+      "fecha": "2026-10-22",
+      "tarea": "Corte de pasto bordeadora",
+      "responsable": "Mauricio Sanchez",
+      "observacion": ""
+    },
+    {
+      "id": 1794617586561,
+      "fecha": "2026-11-13",
+      "tarea": "Control de GE",
+      "responsable": "Facundo",
+      "observacion": "Se registran 1803 hs de uso."
+    },
+    {
+      "id": 1794617727781,
+      "fecha": "2026-11-13",
+      "tarea": "Hidrolavadora",
+      "responsable": "Facundo",
+      "observacion": "Se quemo el motor de la hidrolavadora. Nos sugieren comprar una, Sabrina  busca precios. La mejor: NIWA es mas potente, tiene 207 bares. Se encuentran repuestos con facilidad"
+    },
+    {
+      "id": 1794941201890,
+      "fecha": "2026-11-17",
+      "tarea": "Reparación hamaca",
+      "responsable": "Facundo",
+      "observacion": "Hoy arreglo la hamaca de la placita."
+    },
+    {
+      "id": 1795208713818,
+      "fecha": "2026-11-24",
+      "tarea": "Limpieza hidro pileta",
+      "responsable": "Mauricio Sanchez",
+      "observacion": "Les dije que limpien bien las cosas de las pileta , recordárselo, sillas , reposeras y mesas lavar arriba y la parte de abajo y las sombrillas cepillar con agua, detergente y un chorro de cloro para que salga lo más posible las manchas"
+    },
+    {
+      "id": 1795208767261,
+      "fecha": "2026-11-24",
+      "tarea": "Hidro en verdin",
+      "responsable": "Mauricio Sanchez",
+      "observacion": "Pasar la hidro en los ladrillos con verdin"
+    },
+    {
+      "id": 1795287261551,
+      "fecha": "2026-11-21",
+      "tarea": "Compra de bomba aprobada",
+      "responsable": "Comision Dormys",
+      "observacion": "Buenas tardes Daniela\nEste es el costo de una bomba nueva para la pileta.\nEsta misma gente que nos cotizó puede reparar la que está haciendo ruido una vez que se cambie.\nSi estás de acuerdo, avanzamos con la compra\n\n\nSaludos"
+    },
+    {
+      "id": 1795552329616,
+      "fecha": "2026-11-24",
+      "tarea": "Limpieza pileta",
+      "responsable": "Mauricio Sanchez",
+      "observacion": "Limpieza de las sombrillas y mesas de la pileta con la hidrolavadora nueva."
+    },
+    {
+      "id": 1795777453586,
+      "fecha": "2026-12-05",
+      "tarea": "Pileta",
+      "responsable": "Nazarena",
+      "observacion": "Comienzo de temporada de pileta"
+    },
+    {
+      "id": 1796144852348,
+      "fecha": "2026-11-27",
+      "tarea": "Diagnostico GE",
+      "responsable": "FENK",
+      "observacion": "Se realizo un diagnostico del funcionamiento del grupo electrogeno.\n\nHoy vinieron dos técnicos a revisar el grupo. Si bien está en aceptables condiciones de operación, el mismo necesita un service que comprende principalmente el cambio de aceite, filtros de combustible, de aire y aceite, y reemplazo de líquido refrigerante. Según comentó Juan, el último lo había realizado el club en junio de 2025 (hay una oblea en el equipo que lo menciona), pero ellos recomiendan cada un año o luego de 150 horas de funcionamiento. Por lo que indica la pantalla del tablero, en horas no estaría excedido, pero en la periodicidad si lo está. Además, notaron suciedad en el tanque de combustible, resequedad en la manguera y la batería no la encontraron óptima, aunque puede continuar operando un tiempo más. Para el tanque, proponen una limpieza del mismo (ellos no lo hacen) o su reemplazo por uno más moderno de plástico o acero (que sí proveen), que tenga incluido el medidor.\n\n\nSe realizaron pruebas con carga y sin carga y el funcionamiento fue normal como suele hacerlo, y solo se presentó un inconveniente cuando se cortó el suministro eléctrico para forzar el encendido, que el grupo no arrancó. Esto se debió a que los electricistas agregaron una térmica adicional que controla la señal que envía al tablero. Según Facundo, fue para evitar que el mismo arranque y se apague continuamente en caso de baja tensión de alguna fase. Les consulté que recomendaban para detectar esta variación, y sugirieron colocar voltímetros individuales en reemplazo de las luces indicadoras, que además un par están quemadas.  \n\n\n\nCon respecto al cambio de tecnología del tablero de transferencia, los técnicos no lo consideran prioritario si el actual está funcionando bien, pero el equipo más moderno podría enviar información del estado y la posibilidad de arranque remoto en caso de fallar el automático.\n\n\nLes adjunto el informe del servicio técnico."
+    },
+    {
+      "id": 1797003147525,
+      "fecha": "2026-12-09",
+      "tarea": "Corte de Pasto",
+      "responsable": "Brote",
+      "observacion": "Hoy comenzo el corte de pasto por la empresa Brote"
     }
   ],
   "cronogramaData": [
@@ -1311,7 +1486,7 @@
       "fecha": "2026-09-29",
       "autor": "Mauricio Samchez",
       "importe": 130000,
-      "estado": "Pendiente",
+      "estado": "Aprobado",
       "descripcion": "Reemplazo Facundo — Tareas de corte de pasto, limpieza, pasar hidrolavadora. (Mantenimiento). El  jornal sería de 130.000 IVA incluido",
       "adjuntos": []
     },
@@ -1320,14 +1495,9 @@
       "fecha": "2026-09-30",
       "autor": "Mauricio Sanchez",
       "importe": 1400000,
-      "estado": "Pendiente",
+      "estado": "Aprobado",
       "descripcion": "Presupuesto de reja de paso \n2 paños fijos más 2 portones centrales con pasadores \nAmurado al piso existente\nPresupuesto mano de obra y material 1.400.000 IVA incluido",
-      "adjuntos": [
-        {
-          "id": "file_1790807586408_45s3i",
-          "name": "WhatsApp Image 2026-09-30 at 10.28.33.jpeg"
-        }
-      ]
+      "adjuntos": []
     },
     {
       "id": 1790811152254,
@@ -1354,12 +1524,7 @@
       "importe": 2800000,
       "estado": "Pendiente",
       "descripcion": "Corte de pasto del predio",
-      "adjuntos": [
-        {
-          "id": "file_1791396275091_7wjt4",
-          "name": "Presupuesto_BROTE_Dormys_WhatsApp.png"
-        }
-      ]
+      "adjuntos": []
     },
     {
       "id": 1791497798427,
@@ -1368,12 +1533,7 @@
       "importe": 250000,
       "estado": "Pendiente",
       "descripcion": "Presupuesto de abono mensual del grupo electrogeno y propuesta de mejora.",
-      "adjuntos": [
-        {
-          "id": "file_1791497755641_7g5l5",
-          "name": "PROPUESTA ABONO LA MARTONA.pdf"
-        }
-      ]
+      "adjuntos": []
     },
     {
       "id": 1791556748059,
@@ -1383,6 +1543,71 @@
       "estado": "Pendiente",
       "descripcion": "Presupuesto mantenimiento de césped dormys Martina\nBordeo de todo el previo \nCorte total de todo el previo\nIncluye máquinas tractor combustible todos los elementos de cortado y mantenimiento de máquinas\n\n....mantenimiento  de 2 a 3 días semanales  facturación durante 30 día osea mensual mente \nPresupuesto final IVA incluido 8.500.000",
       "adjuntos": []
+    },
+    {
+      "id": 1791905458754,
+      "fecha": "2026-10-13",
+      "autor": "Mauricio Sanchez",
+      "importe": 5000000,
+      "estado": "Aprobado",
+      "descripcion": "Pintura de rejas de pileta \nPintura de rejas frente fondo y 2 laterales más parantes\nPintu de barandas de escalera y rampa \nPintura de parantes de techo y techo completo\nPresupuesto mano de obra más IVA 5.000.000",
+      "adjuntos": []
+    },
+    {
+      "id": 1795287356401,
+      "fecha": "2026-11-21",
+      "autor": "Fusion Serrana",
+      "importe": 2025790,
+      "estado": "Aprobado",
+      "descripcion": "Buenas tardes Daniela\nEste es el costo de una bomba nueva para la pileta.\nEsta misma gente que nos cotizó puede reparar la que está haciendo ruido una vez que se cambie.\nSi estás de acuerdo, avanzamos con la compra\n\nSaludos",
+      "adjuntos": [
+        {
+          "id": "file_1795287349878_chzzl",
+          "name": "Presupuesto N° 472  -  Club de Campo La Martona.pdf"
+        }
+      ]
+    },
+    {
+      "id": 1795524098487,
+      "fecha": "2026-11-20",
+      "autor": "FENK",
+      "importe": 620748.97,
+      "estado": "Aprobado",
+      "descripcion": "La visita contempla, revision y diagnostico, todo lo que el tecnico pueda solucionar en sitio esta contemplado, en caso de necesitar algun repuesto o reparacion en taller se cotizara posteriormente.",
+      "adjuntos": [
+        {
+          "id": "file_1795524061659_h8d28",
+          "name": "30278 (1).pdf"
+        }
+      ]
+    },
+    {
+      "id": 1796145018301,
+      "fecha": "2026-12-01",
+      "autor": "FENK",
+      "importe": 2423642.74,
+      "estado": "Pendiente",
+      "descripcion": "Mantenimiento grupo electrogeno:\n\n1221.2227. 2 7 1 F I L T . A C E I T E 2 9 9 2 214 2 N E F 4 5 F/I LNTE.FA6C7EITE 2992242 NEF45 / NEF67 38.558,47 38.558,47\n1221.2221. 2 1 1 F I L T . A I R E 8 0 4 1 3 2 21 N E F 4 5 T MF I/L TN.EAFI6R7E T8M041322 NEF45 TM / NEF67 TM 154.628,32 154.628,32\n1221.2224. 2 4 1 F I L T . C O M B U S T . 5 8 012 0 8 2 7 0 3 NFEIFL4T5. C/ONMEBFU6S7T .T M5 850024018027750834 NEF45 /NEF67 TM 504107584 85.341,42 85.341,42\n9109.1901. 9 1 1 8 A C E I T E M O T O R 1 5 W1480 / L T ACEITE MOTOR 15W40 /LT 18.500,17 333.003,06\n9109.1500. 5 0 1 2 M O D U L O M D O S E R V I1C2I O MODULO MDO SERVICIO 80.745,96 968.951,52\n9109.1903. 9 3 5 R E F R I G E R A N T E 5 0 / 550 M O T O R /RLETFRIGERANTE 50/50 MOTOR /LT 12.149,37 60.746,85\n1421.4322. 3 2 1 F L O T A N T E 1 9 c m C / C1H U P A D O R FFLL-O2T2A4NTE 19cm C/CHUPADOR FL-224 96.997,71 96.997,71\n5105.1807. 8 7 1 B A T E R I A 1 1 0 A 1 2 v 1 BATERIA 110A 12v 313.654,87 313.654,87\n9109.1504. 5 4 6 3 K M . P A R A V I S I T A 6(3I D A Y V U EKLMT.A )PARA VISITA (IDA Y VUELTA) 5.266,04 331.760,52\n0000.0001.01 1 P r o d u c t o E s p e c i a l1 R e v e n t a P2r1o dsu/cdteot aElslpee:cial Reventa 21 s/detalle: 40.000,00 40.000,00\nC O R R E S P O N D E A M A N G U E R A D E CGOARSROEISLPONDE A MANGUERA DE GASOIL\nM A N T E N I M I E N T O A N U A L MANTENIMIENTO ANUAL\nC A M B I O D E B A T E R I A CAMBIO DE BATERIA\nSubtotal 2.423.642,74",
+      "adjuntos": [
+        {
+          "id": "file_1796144932933_8b6xg",
+          "name": "21318_213187_merged.pdf"
+        }
+      ]
+    },
+    {
+      "id": 1796145111342,
+      "fecha": "2026-02-01",
+      "autor": "FENK",
+      "importe": 249872,
+      "estado": "Pendiente",
+      "descripcion": "Cambio de tablero.\n\n5155.1258. 2 8 1 T A B L E R O A U T O M A T I C1O C O M A P ATMAFB2L5E RIOL 4A UETNO MGAATBIICNOE TCEOMAP AMF25 IL4 EN GABINETE 1.315,39 1.315,39\n5155.1259. 2 9 1 M O D U L O C M 3 - E T H E R N1E T P / C O M AMPO DIULL4O ACMMF32-0E/T2H5ERNET P/COMAP IL4 AMF20/25 383,33 383,33\n9009.0002.02 1 I N S T A L A C I O N S / D E T1A L L E : INSTALACION S/DETALLE: 800,00 800,00\nC A M B I O D E T T A P O R T A B L E R O CCAOMMBAIPO DE TTA POR TABLERO COMAP\nC O N M O D U L O E T H E R N E T P A R A MCOONNI TMOORDEUOL OP OERT HPECRNET PARA MONITOREO POR PC\nSubtotal 2.498,72\nTotal u$s 2.498,72",
+      "adjuntos": [
+        {
+          "id": "file_1796145069289_zlrjb",
+          "name": "21320.pdf"
+        }
+      ]
     }
   ],
   "facundoData": {
@@ -1482,6 +1707,222 @@
         "fecha": "2026-10-09",
         "tarea": "Limpieza y corte de pasto",
         "observacion": "Buenas tardes Dani , hoy limpie las canaletas, las parrillas, el lavadero, corte pasto del dormy 34 al 51 ( el pasto estaba largo, y está creciendo bien, los riesgos están funcionando correctamente) y pase la sopladora"
+      },
+      {
+        "id": 1792003445226,
+        "fecha": "2026-10-14",
+        "tarea": "Corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy corte pasto delante del silo, de paquete , en la placita, delante de la pileta y del dormy 60 al 85"
+      },
+      {
+        "id": 1792003509363,
+        "fecha": "2026-10-13",
+        "tarea": "Limpieza de parrillas",
+        "observacion": "Buenas tardes Dani , hoy limpie las parrillas, corte pasto en la parrilla norte, en el bosquesito Norte del dormy 8 al 29 y empecé a cortar el patio interno norte, ya saque el nido de chimango del aire acondicionado"
+      },
+      {
+        "id": 1793646901247,
+        "fecha": "2026-11-02",
+        "tarea": "Corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy corte pasto delante del silo, de paquete , entre las plantas de almendra y el patio interno sur , no puede hacer arrancar la sopladora para pasarle a los pasillos"
+      },
+      {
+        "id": 1793731323644,
+        "fecha": "2026-11-03",
+        "tarea": "Corte de pasto",
+        "observacion": "Hoy corte pasto en la placita, el patio interno norte y del dormy 1 al 33"
+      },
+      {
+        "id": 1793823227602,
+        "fecha": "2026-11-04",
+        "tarea": "Corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy corte pasto delante de la pileta , detrás de la pileta, dónde se juntan agua , del dormy 34 al 60 del lado de la pileta y del 60 al 75 que da a fútbol y cambie las luces quemadas"
+      },
+      {
+        "id": 1793909318541,
+        "fecha": "2026-11-05",
+        "tarea": "Corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy corte pasto del dormy 75 al 99 , corte en la parrilla, pase la bordadora en los árboles del bosquesito sur y en el estacionamiento sur y el que da al bosquesito y pase la sopladora"
+      },
+      {
+        "id": 1794496423300,
+        "fecha": "2026-11-06",
+        "tarea": "Corte de pasto y limpieza",
+        "observacion": "Buenas tardes Dani , hoy limpie las canaletas, las parrillas , corte pasto del dormy 34 al 51 y otros que me avían quedado y limpie el lavadero"
+      },
+      {
+        "id": 1794496567807,
+        "fecha": "2026-11-10",
+        "tarea": "Corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy corte pasto en el patio interno norte y sur, delante de la casita y en la parrilla norte"
+      },
+      {
+        "id": 1794496585109,
+        "fecha": "2026-11-11",
+        "tarea": "Feriado por visita del Papa",
+        "observacion": ""
+      },
+      {
+        "id": 1794508977303,
+        "fecha": "2026-11-12",
+        "tarea": "Corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy corte pasto en la calle , dsd futbol hasta la zanja detrás de las parrillas sur"
+      },
+      {
+        "id": 1794616845272,
+        "fecha": "2026-11-13",
+        "tarea": "Limpieza de parrillas - canaletas - corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy limpie las parrillas (juntar basura,cambiar bolsas , cepillar y lavar bancos y mesas , sacar cenizas de las parrillas) , limpie las canaletas de desagüe, corte pasto del dormy 34 al 51 y pase la sopladora en los pasillos"
+      },
+      {
+        "id": 1794616985907,
+        "fecha": "2026-11-13",
+        "tarea": "Control de Grupo electrogeno",
+        "observacion": "1707 - 1803"
+      },
+      {
+        "id": 1794941049996,
+        "fecha": "2026-11-16",
+        "tarea": "Corte de pasto - Fumigadora",
+        "observacion": "Buenas tardes Dani , hoy corte pasto en los patios internos norte y sur, delante del silo y paquete y pase la fumigadora en los estacionamientos"
+      },
+      {
+        "id": 1794941131423,
+        "fecha": "2026-11-17",
+        "tarea": "Corte de pasto - sopladora",
+        "observacion": "Hoy corte delante de la casita, del dormy 1 al 33 pase la bordadora en el bosquesito Norte, la parrilla norte y pase la sopladora en las medias lunas del 1 al 33"
+      },
+      {
+        "id": 1795031611060,
+        "fecha": "2026-11-18",
+        "tarea": "Corte de pasto",
+        "observacion": "Hoy corte pasto alrededor de la pileta, en la placita, en las plantas de almendros, del dormy 34 al 60 del lado de la pileta, detrás de la pileta dnd se junta agua,"
+      },
+      {
+        "id": 1795208336928,
+        "fecha": "2026-11-20",
+        "tarea": "Corte de pasto, limpieza de canaletas y parrillas",
+        "observacion": "Buenas tardes Dani , hoy limpie las canaletas, las parrillas y corte pasto del dormy 34 al 51, a la mañana me llevo tiempo hir al taller a tratar de conseguir un orrin y ponelo en la hidro, el problema de Analía es que está roto el caño, el lunes lo arreglo"
+      },
+      {
+        "id": 1795549794087,
+        "fecha": "2026-11-24",
+        "tarea": "Corte de pasto - Sopladora",
+        "observacion": "Buenas tardes Dani , hoy arregle el caño de los riesgos, corte pasto en el patio interno sur y pase la sopladora"
+      },
+      {
+        "id": 1795632351986,
+        "fecha": "2026-11-25",
+        "tarea": "corte de pasto y sopladora",
+        "observacion": "Buenas tardes Dani , hoy corte pasto en el patio interno norte, del dormy 1 al 33 y pase la sopladora"
+      },
+      {
+        "id": 1795777407539,
+        "fecha": "2026-11-26",
+        "tarea": "Corte de pasto",
+        "observacion": "Buenas tardes Dani , hoy corte pasto delante del silo, delante de paquete entre las plantas de almendros, en la placita, del dormy 34 al 60 del lado de la pileta, alrededor de la pileta y del dormy 60 al 74 del lado de futbol"
+      },
+      {
+        "id": 1796144359173,
+        "fecha": "2026-11-30",
+        "tarea": "Corte de pasto",
+        "observacion": "Hoy limpie las parrillas, corte pasto en la parrilla norte , el bosquesito Norte y del dormy 75 al 99"
+      },
+      {
+        "id": 1796144647554,
+        "fecha": "2026-11-27",
+        "tarea": "Limpieza canaleta y parrillas",
+        "observacion": "Buenas tardes Dani , hoy limpie las canaletas del dormy 34 al 99 , limpie las parrillas corte pasto del dormy 34 al 51 y pase la sopladora en todas las galerías , no me dió tiempo para limpiar las canaletas del dormy 1 a la casita xq estábamos viendo lo del grupo electrógeno"
+      },
+      {
+        "id": 1797002954768,
+        "fecha": "2026-12-10",
+        "tarea": "Arreglo de piso de ladrillos",
+        "observacion": "Buenas tardes Dani , hoy empeze a arreglar los pisos de ladrillos , la semana que viene voy a pedir si me pueden traer algunos xq hay muchos que hay que cambiar , el riesgo que me dijiste ayer está funcionando bien"
+      },
+      {
+        "id": 1797003026913,
+        "fecha": "2026-12-09",
+        "tarea": "Cloacas - Arbusto",
+        "observacion": "Buenas tardes Dani , hoy estuve limpiando los jardines delante del silo , corte el arbusto que pidieron en el dormy 23 y estuve revisando las cloacas en el sector sur , me dijeron que estaban tapadas pero no, debe ser problema del dormy , ya le avisé al propietario"
+      },
+      {
+        "id": 1797003068729,
+        "fecha": "2026-12-07",
+        "tarea": "Corte de pasto y sopladora",
+        "observacion": "Buenas tardes Dani , hoy corte pasto delante del silo , delante de la pileta , delante del snack , entre los árboles de almendros , en el patio interno sur y pase la sopladora en las galerías , quise cortar los arbolitos delante de la pileta pero no la pude hacer arrancar , se la llevaron al taller , me dijeron que tenés que mandar ticket para que la arreglen"
+      },
+      {
+        "id": 1797363329131,
+        "fecha": "2026-12-15",
+        "tarea": "Hidro y pintura de madera",
+        "observacion": "Buenas tardes Dani , hoy terminé de pasar la hidro en las mesas y bancos de la parrilla norte , pinte la madera y las líneas de los escalones de la pileta y junte hojas que me pidió la señora del 82 ayer"
+      },
+      {
+        "id": 1797363747864,
+        "fecha": "2026-12-14",
+        "tarea": "Hidro - escalones de la pileta",
+        "observacion": "Buenas tardes Dani hoy pase la hidro a los bancos, mesas y parrilla sur , pase la hidro y limpie con cepillo de acero la madera y los escalones de la pileta , pase la hidro en la parrilla norte y me faltaron los bancos y mesas xq tuve que ir a colocar los caños para los riesgos y la pileta"
+      },
+      {
+        "id": 1798053324617,
+        "fecha": "2026-12-23",
+        "tarea": "Cambio de reflectores - limpieza",
+        "observacion": "Buenas tardes Dani , hoy cambie 2 reflectores de la parrilla norte , 1 parrilla sur , 1 luz publica detrás del dormy 75 y estuve sacando telas de arañas de las paredes dsd el dormy 34 al 99"
+      },
+      {
+        "id": 1798053362794,
+        "fecha": "2026-12-22",
+        "tarea": "Arreglo de pisos",
+        "observacion": "Buenas tardes Dani , hoy terminé los pisos de las medialunas , del 18 al 28 , cambie la luz quemada, la canilla y saque las cenizas de las parrillas, ahora te paso las fotos de la luz y la canilla para que avises que cierren el ticket"
+      },
+      {
+        "id": 1798053413235,
+        "fecha": "2026-12-21",
+        "tarea": "Arreaglo de ladrillos",
+        "observacion": "Hola Dani , cómo estás , me olvidé de pasarte el informe 🤦‍♂️ , hoy estuve arreglando los pisos de ladrillos de los dormys del 20 al 25 , también saque las bolsas de basura de las parrillas"
+      },
+      {
+        "id": 1798053456050,
+        "fecha": "2026-12-18",
+        "tarea": "Limpieza de canaletas - lavadero",
+        "observacion": "Buenas tardes Dani , hoy limpie las canaletas , las parrillas , el lavadero , pase la sopladora en las galerías y rellene de nuevo las juntas de los ladrillos detrás del dormy 27 y 28 , ayer llovió mucho y saco el material que le puse"
+      },
+      {
+        "id": 1798053485153,
+        "fecha": "2026-12-17",
+        "tarea": "Arreglo de pisos",
+        "observacion": "Buenas tardes Dani , hoy coloque la puerta de los riesgos , arregle los pisos de las medialunas del dormy 27 y 28"
+      },
+      {
+        "id": 1798053529531,
+        "fecha": "2026-12-16",
+        "tarea": "Arreglo de pared  - pica pisos",
+        "observacion": "Hoy estuve arreglando la pared para colocar la puerta de los riesgos, acomode lo topes de los estacionamientos sur que me pidió la señora del 82 y estuve picando el piso detrás del dormy 27 , mañana lo relleno"
+      },
+      {
+        "id": 1798659245114,
+        "fecha": "2026-12-30",
+        "tarea": "Pintura de parrillas - caño desagote pileta",
+        "observacion": "Buenas tardes Dani , hoy puse caño para desagüe en la pileta , termine de pintar la parrilla sur y estuve lijando y pintando las puertas de gabinetes del dormy 9 , no termine , el lunes sigo"
+      },
+      {
+        "id": 1798659289112,
+        "fecha": "2026-12-29",
+        "tarea": "Limpieza y pintura",
+        "observacion": "Buenas tardes Dani , hoy cepille la suciedad de los pájaros en la pileta , arregle la amaca , y estuve pintando en la parrilla sur , me quedo 1 mesa y 4 bancos para pintar. También pinte lo que me quedo ayer en la parrilla norte"
+      },
+      {
+        "id": 1798659342056,
+        "fecha": "2026-12-28",
+        "tarea": "Limpieza y pintura",
+        "observacion": "Hoy cambie todas las bolsas de los basureros , saque las cenizas de las parrillas y estuve pintando las parrillas norte ,me quedo pintar 1 mesa y 4 bancos"
+      },
+      {
+        "id": 1798659395574,
+        "fecha": "2026-12-24",
+        "tarea": "Limpieza - sopladora",
+        "observacion": "Buen día Dani , hoy limpie las mesas y bancos de las parrillas , limpie las canaletas y pase la sopladora en los pasillos, llevo una llave del lavadero x si cierran? , para poder sacar las herramientas"
       }
     ]
   },
@@ -1602,6 +2043,16 @@
       "tareas": [
         "Jardinería"
       ]
+    },
+    {
+      "id": 1792163510339,
+      "nombre": "Diego",
+      "apellido": "Atrice",
+      "dni": "1111123",
+      "whatsapp": "+54 9 11 2777-1864",
+      "tareas": [
+        "Electricidad"
+      ]
     }
   ],
   "tareasProveedorConfig": [
@@ -1618,5 +2069,5 @@
   "textoImporteConfig": "Importe Total: $",
   "appBgColor": "#88baf7",
   "appCardBgColor": "#c5e0e2",
-  "fechaExportacion": "2026-10-13T12:20:02.946Z"
+  "fechaExportacion": "2026-12-30T20:28:18.636Z"
 }
