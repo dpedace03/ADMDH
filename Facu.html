@@ -6,294 +6,159 @@
   <title>Check de Tareas</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f1f5f9;
-      color: #1e293b;
+      background-color: #f1f5f9; color: #1e293b;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky; top: 0; z-index: 50; background: #ffffff;
+      border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
 
     .header-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      max-width: 720px; margin: 0 auto; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     .brand-btn {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      padding: 4px 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f172a;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 6px; background: none; border: none;
+      padding: 4px 0; font-size: 18px; font-weight: 800; color: #0f172a; cursor: pointer;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #475569;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
+      width: 42px; height: 42px; border-radius: 12px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #475569; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; padding: 0;
     }
+    .icon-btn.active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
 
-    .icon-btn.active {
-      background: #4f46e5;
-      border-color: #4f46e5;
-      color: #ffffff;
-    }
-
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px 14px 40px 14px;
-    }
-
+    main { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px 14px; }
     .hidden { display: none !important; }
 
     .status-bar {
-      font-size: 12px;
-      text-align: center;
-      padding: 6px 10px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      background: #eef2ff;
-      color: #4338ca;
-      font-weight: 600;
+      font-size: 12px; text-align: center; padding: 6px 10px; border-radius: 10px;
+      margin-bottom: 12px; background: #eef2ff; color: #4338ca; font-weight: 600;
     }
-    .status-bar.error {
-      background: #ffe4e6;
-      color: #be123c;
-    }
+    .status-bar.error { background: #ffe4e6; color: #be123c; }
 
     .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
 
+    /* Header de fecha con botón + a la derecha */
     .fecha-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     .nav-day-btn {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      border: none;
-      background: #f1f5f9;
-      color: #334155;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 14px; border: none;
+      background: #f1f5f9; color: #334155; display: flex; align-items: center;
+      justify-content: center; cursor: pointer;
     }
 
-    .fecha-texto {
-      flex: 1;
-      text-align: center;
-      min-width: 0;
+    .add-extra-btn {
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 14px; border: none;
+      background: #4f46e5; color: #ffffff; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; font-size: 24px; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
     }
 
+    .fecha-texto { flex: 1; text-align: center; min-width: 0; }
     .dia-semana {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #4f46e5;
+      margin: 0; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #4f46e5;
     }
-
-    .fecha-grande {
-      margin: 4px 0 0 0;
-      font-size: 22px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.2;
-    }
+    .fecha-grande { margin: 2px 0 0 0; font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.2; }
 
     .fecha-controls {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 12px; display: flex; align-items: center; justify-content: center;
+      gap: 8px; flex-wrap: wrap;
     }
 
-    input, select, button {
-      font-family: inherit;
-      font-size: 16px;
+    input, select, button { font-family: inherit; font-size: 16px; }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%; max-width: 100%; min-width: 0; height: 42px; padding: 8px 10px;
+      border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; color: #0f172a;
+      -webkit-appearance: none; appearance: none;
     }
 
-    input[type="text"],
-    input[type="number"],
-    input[type="date"],
-    select {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      height: 42px;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #0f172a;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    .fecha-controls input[type="date"] {
-      width: auto;
-      font-size: 14px;
-      height: 38px;
-    }
+    .fecha-controls input[type="date"] { width: auto; font-size: 14px; height: 38px; }
 
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; border-radius: 10px; padding: 10px 14px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
     }
-
     .btn-soft { background: #eef2ff; color: #4338ca; }
     .btn-gray { background: #e2e8f0; color: #1e293b; }
     .btn-primary { background: #4f46e5; color: #ffffff; width: 100%; padding: 12px; }
     .btn-outline { background: #ffffff; color: #334155; border: 1px solid #cbd5e1; }
 
+    /* Tarea en Vista Campo */
     .campo-task {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
+      background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 10px; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px;
     }
+    .campo-task.done { border-color: #6ee7b7; background: #ecfdf5; }
 
-    .campo-task.done {
-      border-color: #6ee7b7;
-      background: #ecfdf5;
+    .campo-task-info { flex: 1; min-width: 0; cursor: pointer; }
+    .campo-task-title-row { display: flex; align-items: center; gap: 8px; }
+    .prio-badge {
+      flex-shrink: 0; min-width: 26px; height: 26px; padding: 0 6px;
+      border-radius: 8px; background: #1e293b; color: #ffffff;
+      font-size: 12px; font-weight: 800; display: inline-flex;
+      align-items: center; justify-content: center;
     }
+    .campo-task.done .prio-badge { background: #94a3b8; }
 
     .campo-task-desc {
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.3;
-      word-break: break-word;
-      color: #0f172a;
+      font-size: 17px; font-weight: 600; line-height: 1.3;
+      word-break: break-word; color: #0f172a;
     }
+    .campo-task.done .campo-task-desc { text-decoration: line-through; color: #64748b; }
 
-    .campo-task.done .campo-task-desc {
-      text-decoration: line-through;
-      color: #64748b;
+    .task-thumb {
+      margin-top: 8px; width: 72px; height: 72px; object-fit: cover;
+      border-radius: 10px; border: 1px solid #cbd5e1; cursor: zoom-in; display: block;
     }
 
     .check-circle {
-      flex-shrink: 0;
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px;
+      border: 2px solid #cbd5e1; background: #ffffff; color: transparent;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
+    .campo-task.done .check-circle { background: #10b981; border-color: #10b981; color: #ffffff; }
 
-    .campo-task.done .check-circle {
-      background: #10b981;
-      border-color: #10b981;
-      color: #ffffff;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .metric-box {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px 6px;
-      text-align: center;
-    }
-
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .metric-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 6px; text-align: center; }
     .metric-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; }
     .metric-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
 
     .form-grid { display: flex; flex-direction: column; gap: 10px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-      margin-bottom: 4px;
+    label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+
+    .img-preview-box {
+      display: flex; align-items: center; gap: 10px; margin-top: 6px;
+    }
+    .img-preview-box img {
+      width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid #cbd5e1;
     }
 
     .item-row {
-      padding: 12px 0;
-      border-top: 1px solid #f1f5f9;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 12px 0; border-top: 1px solid #f1f5f9;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     }
-
     .item-main { min-width: 0; flex: 1; }
     .item-title { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; word-break: break-word; }
     .code-tag { font-family: monospace; color: #4f46e5; margin-right: 6px; font-size: 13px; }
@@ -307,55 +172,31 @@
     .text-amber { color: #d97706; }
 
     .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: 4px;
-      margin-right: 4px;
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; margin-top: 4px; margin-right: 4px;
     }
     .badge-gray { background: #f1f5f9; color: #475569; }
     .badge-indigo { background: #eef2ff; color: #4338ca; }
     .badge-green { background: #d1fae5; color: #047857; }
     .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-dark { background: #1e293b; color: #ffffff; }
 
     .empty-box {
-      background: #ffffff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 28px 16px;
-      text-align: center;
-      color: #94a3b8;
-      font-size: 14px;
+      background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 16px;
+      padding: 28px 16px; text-align: center; color: #94a3b8; font-size: 14px;
     }
 
     .reg-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 14px; margin-bottom: 10px; display: flex;
+      align-items: flex-start; justify-content: space-between; gap: 10px;
     }
     .reg-card.done { border-color: #a7f3d0; background: #f0fdf4; }
 
     .check-small {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      cursor: pointer;
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px;
+      border: 2px solid #cbd5e1; background: #ffffff; color: transparent;
+      display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
     }
     .reg-card.done .check-small { background: #10b981; border-color: #10b981; color: #ffffff; }
 
@@ -364,8 +205,21 @@
     .subtitle { margin: 0 0 14px 0; font-size: 13px; color: #64748b; }
     .quick-dates { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 
+    /* Modal (Tarea Extra y Visor de Imagen) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.6);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      background: #ffffff; width: 100%; max-width: 460px; border-radius: 20px;
+      padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .modal-img {
+      max-width: 100%; max-height: 80vh; border-radius: 14px; display: block; margin: 0 auto;
+    }
+
     @media (min-width: 640px) {
-      .fecha-grande { font-size: 38px; }
+      .fecha-grande { font-size: 32px; }
       .campo-task-desc { font-size: 19px; }
     }
   </style>
@@ -408,7 +262,7 @@
       <div class="card">
         <div class="fecha-header">
           <button class="nav-day-btn" onclick="moverFecha(-1)" title="Día anterior">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
             </svg>
           </button>
@@ -419,10 +273,13 @@
           </div>
 
           <button class="nav-day-btn" onclick="moverFecha(1)" title="Día siguiente">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
             </svg>
           </button>
+
+          <!-- Botón + a la derecha de la fecha -->
+          <button class="add-extra-btn" onclick="abrirModalExtra()" title="Agregar tarea realizada no programada">+</button>
         </div>
 
         <div class="fecha-controls">
@@ -437,7 +294,7 @@
     <!-- VISTA 2: REGISTRO -->
     <section id="vista-registro" class="hidden">
       <h2>Registro de Tareas</h2>
-      <p class="subtitle">Filtros y seguimiento por ciclo de repetición.</p>
+      <p class="subtitle">Ordenadas por prioridad ascendente (1 = más alta).</p>
 
       <div class="quick-dates">
         <input type="date" id="reg-fecha-actual" onchange="setFechaActual(this.value)" style="flex:1;min-width:140px;" />
@@ -498,7 +355,7 @@
     <!-- VISTA 3: ABM -->
     <section id="vista-abm" class="hidden">
       <h2>ABM de Categorías y Tareas</h2>
-      <p class="subtitle">Frecuencia en días (0 = se realiza una sola vez).</p>
+      <p class="subtitle">Frecuencia en días (0 = una sola vez). Prioridad: menor número va primero.</p>
 
       <div class="card">
         <h3>Categorías</h3>
@@ -528,10 +385,14 @@
       <div class="card">
         <h3>Tareas</h3>
         <form id="form-tarea" onsubmit="guardarTarea(event)" class="form-grid">
-          <div class="row-2">
+          <div class="row-3">
             <div>
               <label>Código</label>
               <input type="text" id="tar-codigo" required placeholder="Ej: T001" style="text-transform:uppercase;" />
+            </div>
+            <div>
+              <label>Prioridad</label>
+              <input type="number" id="tar-prioridad" min="1" required value="1" />
             </div>
             <div>
               <label>Categoría</label>
@@ -552,6 +413,14 @@
               <input type="date" id="tar-fin" required />
             </div>
           </div>
+          <div>
+            <label>Imagen (opcional)</label>
+            <input type="file" id="tar-imagen-file" accept="image/*" onchange="procesarImagenInput(this, 'tar')" style="font-size:13px;" />
+            <div id="tar-img-preview" class="img-preview-box hidden">
+              <img id="tar-img-preview-el" src="" alt="Vista previa" />
+              <button type="button" class="link-btn text-red" onclick="quitarImagen('tar')">Quitar imagen</button>
+            </div>
+          </div>
           <div style="display:flex;gap:8px;">
             <button type="button" id="btn-cancelar-tar" class="btn btn-outline hidden" onclick="limpiarFormTarea()">Cancelar</button>
             <button type="submit" class="btn btn-primary">Guardar Tarea</button>
@@ -562,10 +431,51 @@
     </section>
   </main>
 
+  <!-- MODAL: Agregar tarea realizada no programada -->
+  <div id="modal-extra" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-bottom:4px;">Agregar tarea realizada hoy</h3>
+      <p id="modal-extra-fecha" class="subtitle"></p>
+      <form onsubmit="guardarTareaExtra(event)" class="form-grid">
+        <div>
+          <label>Descripción de lo realizado</label>
+          <input type="text" id="extra-descripcion" required placeholder="Ej: Reparación urgente de caño" />
+        </div>
+        <div class="row-2">
+          <div>
+            <label>Prioridad</label>
+            <input type="number" id="extra-prioridad" min="1" required value="1" />
+          </div>
+          <div>
+            <label>Categoría</label>
+            <select id="extra-categoria" required></select>
+          </div>
+        </div>
+        <div>
+          <label>Foto / Imagen (opcional)</label>
+          <input type="file" id="extra-imagen-file" accept="image/*" onchange="procesarImagenInput(this, 'extra')" style="font-size:13px;" />
+          <div id="extra-img-preview" class="img-preview-box hidden">
+            <img id="extra-img-preview-el" src="" alt="Vista previa" />
+            <button type="button" class="link-btn text-red" onclick="quitarImagen('extra')">Quitar</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button type="button" class="btn btn-outline" onclick="cerrarModalExtra()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar como hecha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Visor de imagen grande -->
+  <div id="modal-imagen" class="modal-backdrop hidden" onclick="cerrarVisorImagen()">
+    <img id="modal-imagen-el" class="modal-img" src="" alt="Imagen ampliada" />
+  </div>
+
   <script>
     // ==================== CONFIGURACIÓN SUPABASE ====================
-    const SUPABASE_URL = 'https://vzukgeyiwworfavfsbaf.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6dWtnZXlpd3dvcmZhdmZzYmFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5Nzk4OTgsImV4cCI6MjEwMTU1NTg5OH0.S0RnrR5etOuapZLZLPto6Hlh9LpI-UbQ_nc8T-AdjR0';
+    const SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+    const SUPABASE_ANON_KEY = 'TU-ANON-KEY-AQUI';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ==================== ESTADO ====================
@@ -573,13 +483,12 @@
     let fechaActual = hoyISO();
     let editandoCatCodigo = null;
     let editandoTarCodigo = null;
+    let tarImagenBase64 = null;
+    let extraImagenBase64 = null;
 
     function mostrarEstado(msg, esError = false) {
       const bar = document.getElementById('status-bar');
-      if (!msg) {
-        bar.classList.add('hidden');
-        return;
-      }
+      if (!msg) { bar.classList.add('hidden'); return; }
       bar.textContent = msg;
       bar.classList.toggle('error', esError);
       bar.classList.remove('hidden');
@@ -606,13 +515,67 @@
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
+    // ==================== COMPRESIÓN DE IMÁGENES ====================
+    function procesarImagenInput(input, tipo) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          if (tipo === 'tar') {
+            tarImagenBase64 = dataUrl;
+            document.getElementById('tar-img-preview-el').src = dataUrl;
+            document.getElementById('tar-img-preview').classList.remove('hidden');
+          } else {
+            extraImagenBase64 = dataUrl;
+            document.getElementById('extra-img-preview-el').src = dataUrl;
+            document.getElementById('extra-img-preview').classList.remove('hidden');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function quitarImagen(tipo) {
+      if (tipo === 'tar') {
+        tarImagenBase64 = null;
+        document.getElementById('tar-imagen-file').value = '';
+        document.getElementById('tar-img-preview').classList.add('hidden');
+      } else {
+        extraImagenBase64 = null;
+        document.getElementById('extra-imagen-file').value = '';
+        document.getElementById('extra-img-preview').classList.add('hidden');
+      }
+    }
+
+    function verImagen(src) {
+      if (!src) return;
+      document.getElementById('modal-imagen-el').src = src;
+      document.getElementById('modal-imagen').classList.remove('hidden');
+    }
+
+    function cerrarVisorImagen() {
+      document.getElementById('modal-imagen').classList.add('hidden');
+      document.getElementById('modal-imagen-el').src = '';
+    }
+
     // ==================== CARGA DESDE SUPABASE ====================
     async function cargarDatos() {
       mostrarEstado('Sincronizando con Supabase...');
       try {
         const [resCat, resTar, resChk] = await Promise.all([
           db.from('tareas_categorias').select('*').order('codigo'),
-          db.from('tareas_maestro').select('*').order('codigo'),
+          db.from('tareas_maestro').select('*').order('prioridad', { ascending: true }).order('codigo', { ascending: true }),
           db.from('tareas_checks').select('codigo_tarea, ciclo_id')
         ]);
 
@@ -658,6 +621,15 @@
       return Boolean(state.checks[`${tarea.codigo}|${ciclo.id}`]);
     }
 
+    function ordenarPorPrioridad(lista) {
+      return [...lista].sort((a, b) => {
+        const pa = Number(a.prioridad ?? 99);
+        const pb = Number(b.prioridad ?? 99);
+        if (pa !== pb) return pa - pb;
+        return String(a.codigo).localeCompare(String(b.codigo));
+      });
+    }
+
     // ==================== ACCIONES SUPABASE ====================
     async function toggleCheck(codigoTarea) {
       const tarea = state.tareas.find(t => t.codigo === codigoTarea);
@@ -666,7 +638,6 @@
       const key = `${tarea.codigo}|${ciclo.id}`;
       const estabaHecha = Boolean(state.checks[key]);
 
-      // Actualización optimista
       if (estabaHecha) delete state.checks[key];
       else state.checks[key] = true;
       renderizarTodo();
@@ -690,7 +661,6 @@
         }
         mostrarEstado('');
       } catch (err) {
-        // Revertir si falla
         if (estabaHecha) state.checks[key] = true;
         else delete state.checks[key];
         renderizarTodo();
@@ -707,15 +677,10 @@
       try {
         mostrarEstado('Guardando categoría...');
         if (editandoCatCodigo) {
-          const { error } = await db
-            .from('tareas_categorias')
-            .update({ descripcion, dias })
-            .eq('codigo', editandoCatCodigo);
+          const { error } = await db.from('tareas_categorias').update({ descripcion, dias }).eq('codigo', editandoCatCodigo);
           if (error) throw error;
         } else {
-          const { error } = await db
-            .from('tareas_categorias')
-            .insert({ codigo, descripcion, dias });
+          const { error } = await db.from('tareas_categorias').insert({ codigo, descripcion, dias });
           if (error) throw error;
         }
         limpiarFormCategoria();
@@ -744,6 +709,7 @@
       e.preventDefault();
       const codigo = document.getElementById('tar-codigo').value.trim().toUpperCase();
       const descripcion = document.getElementById('tar-descripcion').value.trim();
+      const prioridad = Math.max(1, parseInt(document.getElementById('tar-prioridad').value, 10) || 1);
       const categoria = document.getElementById('tar-categoria').value;
       const inicio = document.getElementById('tar-inicio').value;
       const fin = document.getElementById('tar-fin').value;
@@ -755,16 +721,15 @@
 
       try {
         mostrarEstado('Guardando tarea...');
+        const payload = {
+          descripcion, prioridad, categoria, inicio, fin,
+          imagen_url: tarImagenBase64
+        };
         if (editandoTarCodigo) {
-          const { error } = await db
-            .from('tareas_maestro')
-            .update({ descripcion, categoria, inicio, fin })
-            .eq('codigo', editandoTarCodigo);
+          const { error } = await db.from('tareas_maestro').update(payload).eq('codigo', editandoTarCodigo);
           if (error) throw error;
         } else {
-          const { error } = await db
-            .from('tareas_maestro')
-            .insert({ codigo, descripcion, categoria, inicio, fin });
+          const { error } = await db.from('tareas_maestro').insert({ codigo, ...payload, es_extra: false });
           if (error) throw error;
         }
         limpiarFormTarea();
@@ -782,6 +747,63 @@
         await cargarDatos();
       } catch (err) {
         mostrarEstado('Error al eliminar tarea: ' + err.message, true);
+      }
+    }
+
+    // ==================== MODAL TAREA EXTRA DEL DÍA ====================
+    function abrirModalExtra() {
+      const sel = document.getElementById('extra-categoria');
+      sel.innerHTML = state.categorias.map(c =>
+        `<option value="${c.codigo}">${c.descripcion}</option>`
+      ).join('');
+      const pen = state.categorias.find(c => c.dias === 0 || c.codigo === 'PEN');
+      if (pen) sel.value = pen.codigo;
+
+      document.getElementById('modal-extra-fecha').textContent = `Fecha: ${fechaActual} (se guardará marcada como realizada)`;
+      document.getElementById('extra-descripcion').value = '';
+      document.getElementById('extra-prioridad').value = 1;
+      quitarImagen('extra');
+      document.getElementById('modal-extra').classList.remove('hidden');
+    }
+
+    function cerrarModalExtra() {
+      document.getElementById('modal-extra').classList.add('hidden');
+    }
+
+    async function guardarTareaExtra(e) {
+      e.preventDefault();
+      const descripcion = document.getElementById('extra-descripcion').value.trim();
+      const prioridad = Math.max(1, parseInt(document.getElementById('extra-prioridad').value, 10) || 1);
+      const categoria = document.getElementById('extra-categoria').value;
+      const codigo = `EXT-${Date.now().toString().slice(-6)}`;
+
+      try {
+        mostrarEstado('Guardando tarea extra...');
+        const nuevaTarea = {
+          codigo,
+          descripcion,
+          prioridad,
+          categoria,
+          inicio: fechaActual,
+          fin: fechaActual,
+          imagen_url: extraImagenBase64,
+          es_extra: true
+        };
+
+        const { error: errTar } = await db.from('tareas_maestro').insert(nuevaTarea);
+        if (errTar) throw errTar;
+
+        const ciclo = calcularCiclo(nuevaTarea, fechaActual);
+        const { error: errChk } = await db.from('tareas_checks').upsert(
+          { codigo_tarea: codigo, ciclo_id: ciclo.id, fecha_check: fechaActual },
+          { onConflict: 'codigo_tarea,ciclo_id' }
+        );
+        if (errChk) throw errChk;
+
+        cerrarModalExtra();
+        await cargarDatos();
+      } catch (err) {
+        mostrarEstado('Error al guardar tarea extra: ' + err.message, true);
       }
     }
 
@@ -827,9 +849,19 @@
       document.getElementById('tar-codigo').value = t.codigo;
       document.getElementById('tar-codigo').disabled = true;
       document.getElementById('tar-descripcion').value = t.descripcion;
+      document.getElementById('tar-prioridad').value = t.prioridad ?? 1;
       document.getElementById('tar-categoria').value = t.categoria;
       document.getElementById('tar-inicio').value = t.inicio;
       document.getElementById('tar-fin').value = t.fin;
+
+      if (t.imagen_url) {
+        tarImagenBase64 = t.imagen_url;
+        document.getElementById('tar-img-preview-el').src = t.imagen_url;
+        document.getElementById('tar-img-preview').classList.remove('hidden');
+      } else {
+        quitarImagen('tar');
+      }
+
       document.getElementById('btn-cancelar-tar').classList.remove('hidden');
       document.getElementById('form-tarea').scrollIntoView({ behavior: 'smooth' });
     }
@@ -838,8 +870,10 @@
       editandoTarCodigo = null;
       document.getElementById('form-tarea').reset();
       document.getElementById('tar-codigo').disabled = false;
+      document.getElementById('tar-prioridad').value = 1;
       document.getElementById('tar-inicio').value = hoyISO();
       document.getElementById('tar-fin').value = sumarDiasISO(hoyISO(), 30);
+      quitarImagen('tar');
       document.getElementById('btn-cancelar-tar').classList.add('hidden');
     }
 
@@ -862,7 +896,7 @@
       selFiltro.innerHTML = `<option value="">Todas</option>` + state.categorias.map(c => `<option value="${c.codigo}">${c.descripcion}</option>`).join('');
       selFiltro.value = valFiltro;
 
-      const vigentes = state.tareas.filter(t => tareaVigenteEnFecha(t, fechaActual));
+      const vigentes = ordenarPorPrioridad(state.tareas.filter(t => tareaVigenteEnFecha(t, fechaActual)));
 
       // Vista Campo
       const contCampo = document.getElementById('campo-lista-tareas');
@@ -871,10 +905,20 @@
       } else {
         contCampo.innerHTML = vigentes.map(t => {
           const hecha = estaHecha(t, fechaActual);
+          const prio = t.prioridad ?? 99;
+          const imgHtml = t.imagen_url
+            ? `<img class="task-thumb" src="${t.imagen_url}" alt="Foto tarea" onclick="event.stopPropagation(); verImagen('${t.imagen_url}')" />`
+            : '';
           return `
-            <div class="campo-task ${hecha ? 'done' : ''}" onclick="toggleCheck('${t.codigo}')">
-              <div class="campo-task-desc">${t.descripcion}</div>
-              <div class="check-circle">
+            <div class="campo-task ${hecha ? 'done' : ''}">
+              <div class="campo-task-info" onclick="toggleCheck('${t.codigo}')">
+                <div class="campo-task-title-row">
+                  <span class="prio-badge">${prio}</span>
+                  <div class="campo-task-desc">${t.descripcion}</div>
+                </div>
+                ${imgHtml}
+              </div>
+              <div class="check-circle" onclick="toggleCheck('${t.codigo}')">
                 <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -914,6 +958,10 @@
           const cat = obtenerCategoria(t.categoria);
           const ciclo = calcularCiclo(t, fechaActual);
           const hecha = estaHecha(t, fechaActual);
+          const prio = t.prioridad ?? 99;
+          const imgHtml = t.imagen_url
+            ? `<img class="task-thumb" src="${t.imagen_url}" alt="Foto tarea" onclick="verImagen('${t.imagen_url}')" />`
+            : '';
           return `
             <div class="reg-card ${hecha ? 'done' : ''}">
               <button class="check-small" onclick="toggleCheck('${t.codigo}')">
@@ -923,14 +971,17 @@
               </button>
               <div class="item-main">
                 <p class="item-title" style="${hecha ? 'text-decoration:line-through;color:#64748b;' : ''}">
+                  <span class="badge badge-dark" style="margin-top:0;">P${prio}</span>
                   <span class="code-tag">${t.codigo}</span>${t.descripcion}
                 </p>
                 <div>
                   <span class="badge badge-gray">${cat ? cat.descripcion : t.categoria}</span>
                   <span class="badge badge-indigo">${ciclo.dias === 0 ? 'Única vez' : `Cada ${ciclo.dias}d · C${ciclo.numero}`}</span>
                   <span class="badge ${hecha ? 'badge-green' : 'badge-amber'}">${hecha ? 'Realizada' : 'Pendiente'}</span>
+                  ${t.es_extra ? '<span class="badge badge-indigo">Extra</span>' : ''}
                 </div>
                 <p class="item-sub">Vigencia: ${t.inicio} al ${t.fin}</p>
+                ${imgHtml}
               </div>
             </div>`;
         }).join('');
@@ -949,13 +1000,17 @@
           </div>
         </div>`).join('');
 
-      document.getElementById('lista-tareas-abm').innerHTML = state.tareas.map(t => {
+      document.getElementById('lista-tareas-abm').innerHTML = ordenarPorPrioridad(state.tareas).map(t => {
         const cat = obtenerCategoria(t.categoria);
+        const prio = t.prioridad ?? 99;
         return `
           <div class="item-row">
             <div class="item-main">
-              <p class="item-title"><span class="code-tag">${t.codigo}</span>${t.descripcion}</p>
-              <p class="item-sub">${cat ? cat.descripcion : t.categoria} · ${t.inicio} → ${t.fin}</p>
+              <p class="item-title">
+                <span class="badge badge-dark" style="margin-top:0;">P${prio}</span>
+                <span class="code-tag">${t.codigo}</span>${t.descripcion}
+              </p>
+              <p class="item-sub">${cat ? cat.descripcion : t.categoria} · ${t.inicio} → ${t.fin}${t.imagen_url ? ' · 📷 Con foto' : ''}</p>
             </div>
             <div class="item-actions">
               <button class="link-btn text-indigo" onclick="editarTarea('${t.codigo}')">Editar</button>
@@ -965,10 +1020,10 @@
       }).join('');
     }
 
-    // Iniciar
     limpiarFormTarea();
     cambiarVista('campo');
     cargarDatos();
   </script>
 </body>
 </html>
+
